@@ -1,0 +1,14 @@
+:root { --accent: #ff6a00; --accent-dark: #cc5500; }
+.text-accent { color: var(--accent); }
+.app-navbar { background: linear-gradient(90deg, #111 0%, #2b2b2b 100%); border-bottom: 3px solid var(--accent); }
+.app-navbar .nav-link.active { color: var(--accent) !important; font-weight: 600; }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover, .btn-accent:focus { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.page-item.active .page-link { background: var(--accent); border-color: var(--accent); }
+.page-link { color: var(--accent); }
+.stat-card { border: 0; border-left: 5px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.stat-card .display-6 { font-weight: 700; }
+.page-title { border-left: 6px solid var(--accent); padding-left: .75rem; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+pre.sql { background: var(--bs-tertiary-bg); border-radius: .5rem; padding: 1rem; overflow-x: auto; font-size: .85rem; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .25rem rgba(255,106,0,.25); }
