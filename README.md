@@ -1,4 +1,4 @@
-# 🏋️ PowerFit Gym — CRUD de gimnasio (PHP + MySQL + Bootstrap 5)
+# PowerFit Gym — CRUD de gimnasio (PHP + MySQL + Bootstrap 5)
 
 Aplicación web para administrar **socios** (entidad fuerte) y sus **evaluaciones físicas** (entidad débil),
 con planes y entrenadores como catálogos.
