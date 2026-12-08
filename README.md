@@ -1,4 +1,4 @@
-# 🏋️ PowerFit Gym v2.0 — Sistema de información para gimnasios
+# PowerFit Gym v2.0 — Sistema de información para gimnasios
 
 Sistema web (PHP + MySQL + Bootstrap 5) para administrar **socios**, **evaluaciones físicas** y **entrenadores**, con
 autenticación por roles, dashboard con gráficas, tres paletas de color y dos idiomas.
