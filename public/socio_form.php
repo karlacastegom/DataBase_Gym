@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
+require_login();
 $id = ctype_digit((string)($_GET['id'] ?? '')) ? (int)$_GET['id'] : 0;
+require_perm($id ? 'editar' : 'crear');
 $errors = $_SESSION['errors'] ?? []; $old = $_SESSION['old'] ?? null;
 unset($_SESSION['errors'], $_SESSION['old']);
 

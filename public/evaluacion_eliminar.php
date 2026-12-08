@@ -2,6 +2,7 @@
 require __DIR__ . '/../app/bootstrap.php';
 only_post();
 csrf_check();
+require_perm('eliminar');
 $s = ctype_digit((string)($_POST['id_socio'] ?? '')) ? (int)$_POST['id_socio'] : 0;
 $n = ctype_digit((string)($_POST['num_evaluacion'] ?? '')) ? (int)$_POST['num_evaluacion'] : 0;
 try {

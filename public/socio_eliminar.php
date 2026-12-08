@@ -2,6 +2,7 @@
 require __DIR__ . '/../app/bootstrap.php';
 only_post();
 csrf_check();
+require_perm('eliminar');
 $id = ctype_digit((string)($_POST['id_socio'] ?? '')) ? (int)$_POST['id_socio'] : 0;
 try {
     $c = $pdo->prepare('SELECT COUNT(*) FROM evaluaciones_fisicas WHERE id_socio = ?');

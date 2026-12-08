@@ -4,6 +4,7 @@ only_post();
 csrf_check();
 
 $id = ctype_digit((string)($_POST['id_socio'] ?? '')) ? (int)$_POST['id_socio'] : 0;
+require_perm($id ? 'editar' : 'crear');
 [$d, $err] = validate_socio($_POST, $pdo);
 $back = 'socio_form.php' . ($id ? '?id=' . $id : '');
 

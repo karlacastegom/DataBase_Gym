@@ -6,6 +6,7 @@ csrf_check();
 $idSocio = ctype_digit((string)($_POST['id_socio'] ?? '')) ? (int)$_POST['id_socio'] : 0;
 $num     = ctype_digit((string)($_POST['num_evaluacion'] ?? '')) ? (int)$_POST['num_evaluacion'] : 0;
 $editing = $idSocio && $num;
+require_perm($editing ? 'editar' : 'crear');
 [$d, $err] = validate_eval($_POST, $pdo);
 $back = 'evaluacion_form.php' . ($editing ? "?id_socio=$idSocio&num=$num" : '');
 

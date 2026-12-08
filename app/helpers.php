@@ -31,11 +31,11 @@ function csrf_field(): string {
 function only_post(): void {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') { redirect('index.php'); }
 }
-function csrf_check(): void {
+function csrf_check(string $to = 'index.php'): void {
     $tok = $_POST['csrf_token'] ?? '';
     if (!is_string($tok) || !hash_equals($_SESSION['csrf'] ?? '', $tok)) {
         flash('danger', t('err_csrf'));
-        redirect('index.php');
+        redirect($to);
     }
 }
 
@@ -134,4 +134,22 @@ function enum_options(string $prefix, array $values): array {
     $r = [];
     foreach ($values as $v) { $r[$v] = t($prefix . $v); }
     return $r;
+}
+
+/* ---------- Interfaz ---------- */
+function logo_svg(int $size = 28): string {
+    return '<svg width="' . $size . '" height="' . $size . '" viewBox="0 0 32 32" aria-hidden="true">'
+         . '<rect x="2" y="11" width="4" height="10" rx="1" fill="var(--accent)"/><rect x="6" y="8" width="4" height="16" rx="1" fill="var(--accent)"/>'
+         . '<rect x="10" y="15" width="12" height="2" fill="currentColor"/>'
+         . '<rect x="22" y="8" width="4" height="16" rx="1" fill="var(--accent)"/><rect x="26" y="11" width="4" height="10" rx="1" fill="var(--accent)"/></svg>';
+}
+
+/** Encabezado de columna ordenable (conserva búsqueda, filtros y tamaño de página) */
+function sort_th(string $key, string $label, string $cur, string $dir): string {
+    $q = $_GET;
+    $q['orden'] = $key;
+    $q['dir'] = ($cur === $key && $dir === 'asc') ? 'desc' : 'asc';
+    $q['page'] = 1;
+    $icon = $cur === $key ? ($dir === 'asc' ? 'bi-sort-up' : 'bi-sort-down') : 'bi-arrow-down-up opacity-50';
+    return '<a class="text-reset text-decoration-none" href="?' . e(http_build_query($q)) . '">' . e($label) . ' <i class="bi ' . $icon . '"></i></a>';
 }

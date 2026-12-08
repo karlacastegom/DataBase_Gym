@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
+require_perm('ver');
 $per = 10;
 $q     = trim((string)($_GET['q'] ?? ''));
 $obj   = in_array($_GET['objetivo'] ?? '', OBJETIVOS, true) ? $_GET['objetivo'] : '';
@@ -39,7 +40,7 @@ include __DIR__ . '/../app/views/header.php';
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 page-title mb-0"><?= e(t('evals_title')) ?></h1>
-  <a href="evaluacion_form.php" class="btn btn-accent"><i class="bi bi-clipboard2-plus-fill"></i> <?= e(t('new_eval')) ?></a>
+  <?php if (can('crear')): ?><a href="evaluacion_form.php" class="btn btn-accent"><i class="bi bi-clipboard2-plus-fill"></i> <?= e(t('new_eval')) ?></a><?php endif; ?>
 </div>
 
 <form class="card card-body mb-3" method="get">
@@ -76,10 +77,10 @@ include __DIR__ . '/../app/views/header.php';
       <td class="d-none d-lg-table-cell"><?= e($r['porcentaje_grasa'] ?? '—') ?></td>
       <td><?= e(t('o_' . $r['objetivo'])) ?></td>
       <td class="text-end text-nowrap">
-        <a class="btn btn-sm btn-outline-primary" title="<?= e(t('btn_edit')) ?>" href="evaluacion_form.php?id_socio=<?= (int)$r['id_socio'] ?>&num=<?= (int)$r['num_evaluacion'] ?>"><i class="bi bi-pencil-fill"></i></a>
-        <button type="button" class="btn btn-sm btn-outline-danger" title="<?= e(t('btn_delete')) ?>" data-bs-toggle="modal" data-bs-target="#deleteModal"
+        <?php if (can('editar')): ?><a class="btn btn-sm btn-outline-primary" title="<?= e(t('btn_edit')) ?>" href="evaluacion_form.php?id_socio=<?= (int)$r['id_socio'] ?>&num=<?= (int)$r['num_evaluacion'] ?>"><i class="bi bi-pencil-fill"></i></a><?php endif; ?>
+        <?php if (can('eliminar')): ?><button type="button" class="btn btn-sm btn-outline-danger" title="<?= e(t('btn_delete')) ?>" data-bs-toggle="modal" data-bs-target="#deleteModal"
           data-action="evaluacion_eliminar.php" data-msg="<?= e(t('confirm_eval', $r['num_evaluacion'], $r['socio'])) ?>"
-          data-fields="<?= e(json_encode(['id_socio' => (int)$r['id_socio'], 'num_evaluacion' => (int)$r['num_evaluacion']])) ?>"><i class="bi bi-trash3-fill"></i></button>
+          data-fields="<?= e(json_encode(['id_socio' => (int)$r['id_socio'], 'num_evaluacion' => (int)$r['num_evaluacion']])) ?>"><i class="bi bi-trash3-fill"></i></button><?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>

@@ -1,22 +1,33 @@
 (() => {
   const root = document.documentElement;
-  const icon = document.getElementById('themeIcon');
-  const sync = () => {
-    const dark = root.getAttribute('data-bs-theme') === 'dark';
-    if (icon) icon.className = dark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+
+  // ---- Paleta de colores (claro 1, claro 2, oscuro). Se guarda en localStorage ----
+  const applyPalette = (p) => {
+    root.setAttribute('data-palette', p);
+    root.setAttribute('data-bs-theme', p === 'noche' ? 'dark' : 'light');
+    try { localStorage.setItem('palette', p); } catch (e) {}
+    document.querySelectorAll('.palette-opt').forEach(b => b.classList.toggle('active', b.dataset.palette === p));
+    document.dispatchEvent(new CustomEvent('palettechange'));
   };
-  sync();
+  document.querySelectorAll('.palette-opt').forEach(b => b.addEventListener('click', () => applyPalette(b.dataset.palette)));
+  document.querySelectorAll('.palette-opt').forEach(b => b.classList.toggle('active', b.dataset.palette === root.getAttribute('data-palette')));
 
-  // Selector de tema (se guarda en localStorage y se aplica en todas las páginas)
-  const toggle = document.getElementById('themeToggle');
-  if (toggle) toggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-bs-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    sync();
-  });
+  // ---- Menú lateral desplegable ----
+  const toggle = document.getElementById('sidebarToggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      if (window.innerWidth >= 992) {
+        const collapsed = root.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sidebar', collapsed ? 'collapsed' : 'open'); } catch (e) {}
+      } else {
+        document.body.classList.toggle('sidebar-open');
+      }
+    });
+    const bd = document.getElementById('backdrop');
+    if (bd) bd.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
+  }
 
-  // Validación en cliente con Bootstrap
+  // ---- Validación en cliente (Bootstrap) ----
   document.querySelectorAll('.needs-validation').forEach(form => {
     form.addEventListener('submit', ev => {
       if (!form.checkValidity()) { ev.preventDefault(); ev.stopPropagation(); }
@@ -24,7 +35,7 @@
     });
   });
 
-  // Modal de confirmación de eliminación
+  // ---- Modal de confirmación de eliminación ----
   const modal = document.getElementById('deleteModal');
   if (modal) {
     modal.addEventListener('show.bs.modal', ev => {

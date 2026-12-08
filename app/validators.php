@@ -71,3 +71,30 @@ function validate_eval(array $in, PDO $pdo): array {
     if (mb_strlen($d['observaciones']) > 255) { $err['observaciones'] = 'v_max255'; }
     return [$d, $err];
 }
+
+/** Valida un entrenador (servidor) */
+function validate_entrenador(array $in): array {
+    $d = []; $err = [];
+    foreach (['nombre', 'apellidos', 'especialidad', 'telefono'] as $k) { $d[$k] = trim((string)($in[$k] ?? '')); }
+    $name = "/^[\\p{L}][\\p{L} .'\\-]*$/u";
+    if ($d['nombre'] === '' || mb_strlen($d['nombre']) > 60 || !preg_match($name, $d['nombre'])) { $err['nombre'] = 'v_name'; }
+    if ($d['apellidos'] === '' || mb_strlen($d['apellidos']) > 80 || !preg_match($name, $d['apellidos'])) { $err['apellidos'] = 'v_name'; }
+    if (mb_strlen($d['especialidad']) < 2 || mb_strlen($d['especialidad']) > 60) { $err['especialidad'] = 'v_spec'; }
+    if ($d['telefono'] !== '' && !preg_match('/^[0-9+\-\s()]{10,15}$/', $d['telefono'])) { $err['telefono'] = 'v_phone'; }
+    return [$d, $err];
+}
+
+/** Valida un usuario del sistema (servidor). $id = 0 al crear (contraseña obligatoria) */
+function validate_usuario(array $in, int $id): array {
+    $d = []; $err = [];
+    foreach (['nombre', 'usuario', 'rol', 'password', 'password2'] as $k) { $d[$k] = trim((string)($in[$k] ?? '')); }
+    $d['activo'] = isset($in['activo']) ? 1 : 0;
+    if (mb_strlen($d['nombre']) < 2 || mb_strlen($d['nombre']) > 80) { $err['nombre'] = 'v_required'; }
+    if (!preg_match('/^[A-Za-z0-9_.\-]{3,30}$/', $d['usuario'])) { $err['usuario'] = 'v_user'; }
+    if (!in_array($d['rol'], ['admin', 'operador'], true)) { $err['rol'] = 'v_role'; }
+    if ($id === 0 || $d['password'] !== '') {
+        if (strlen($d['password']) < 8 || !preg_match('/[A-Za-z]/', $d['password']) || !preg_match('/\d/', $d['password'])) { $err['password'] = 'v_pass'; }
+        elseif ($d['password'] !== $d['password2']) { $err['password2'] = 'v_pass_match'; }
+    }
+    return [$d, $err];
+}

@@ -1,8 +1,10 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
+require_login();
 $idSocio = ctype_digit((string)($_GET['id_socio'] ?? '')) ? (int)$_GET['id_socio'] : 0;
 $num     = ctype_digit((string)($_GET['num'] ?? '')) ? (int)$_GET['num'] : 0;
 $editing = $idSocio && $num;
+require_perm($editing ? 'editar' : 'crear');
 $errors = $_SESSION['errors'] ?? []; $old = $_SESSION['old'] ?? null;
 unset($_SESSION['errors'], $_SESSION['old']);
 

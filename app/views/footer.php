@@ -1,5 +1,13 @@
+<?php $authLayout = $authLayout ?? false; ?>
+<?php if ($authLayout): ?>
+  </main>
+  <div class="text-center small auth-foot"><?= e(t('app_name')) ?> · v<?= APP_VERSION ?> · © <?= date('Y') ?></div>
+<?php else: ?>
 </main>
-<footer class="text-center text-body-secondary small py-4 border-top"><?= e(t('footer')) ?></footer>
+<footer class="app-footer text-center small text-body-secondary py-3 border-top">
+  <?= e(t('app_name')) ?> · <?= e(t('about_version')) ?> <?= APP_VERSION ?> · © <?= date('Y') ?>
+</footer>
+</div><!-- /.content -->
 
 <!-- Modal de confirmación de eliminación (reutilizable) -->
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
@@ -18,7 +26,9 @@
     </form>
   </div>
 </div>
+<?php endif; ?>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/app.js"></script>
+<?php foreach ($extraScripts ?? [] as $src): ?><script src="<?= e($src) ?>"></script><?php endforeach; ?>
 </body>
 </html>
